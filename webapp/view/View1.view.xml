@@ -1,0 +1,68 @@
+<mvc:View
+    controllerName="project9.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    displayBlock="true">
+    
+    <f:DynamicPage id="page">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Breadcrumbs>
+                        <Link text="Home" />
+                        <Link text="Inventory Manager" />
+                        <Link text="Project 9 - CRUD" />
+                    </Breadcrumbs>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <IconTabBar id="idIconTabBar" class="sapUiResponsiveContentPadding">
+                <items>
+                    <IconTabFilter icon="sap-icon://list" text="Products List" key="list">
+                        <Table id="idProductsTable" 
+                               items="{localModel>/Products}" 
+                               mode="SingleSelectLeft">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Inventory Data" />
+                                    <ToolbarSpacer />
+                                    <SearchField width="30%" placeholder="Search name..." liveChange="onSearch" />
+                                    <Button text="Create" type="Emphasized" press="onOpenAddDialog" icon="sap-icon://add" />
+                                    <Button text="Read" press="onRead" icon="sap-icon://hint" />
+                                    <Button text="Update" press="onEdit" icon="sap-icon://edit" />
+                                    <Button text="Delete" type="Reject" press="onDelete" icon="sap-icon://delete" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column><Text text="ID" /></Column>
+                                <Column hAlign="Center"><Text text="Product Name" /></Column>
+                                <Column hAlign="Center"><Text text="Category" /></Column>
+                                <Column hAlign="End"><Text text="Price" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem vAlign="Middle">
+                                    <cells>
+                                        <ObjectIdentifier title="{localModel>ID}" />
+                                        <Text text="{localModel>Name}" />
+                                        <Text text="{localModel>Category}" />
+                                        <ObjectNumber number="{localModel>Price}" unit="INR" state="Success" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+
+                    <IconTabFilter icon="sap-icon://hint" text="Information" key="info">
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="System Guide" />
+                            <Text text="Use Create to add, Update to edit, and Read to view details of the selected item." />
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

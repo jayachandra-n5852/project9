@@ -1,0 +1,28 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    <Dialog id="idAddDialog" title="{localModel>/isEdit ? 'Edit Product' : 'Add New Product'}">
+        <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+            <f:content>
+                <Label text="Product ID" required="true" />
+                <Input value="{localModel>/NewProduct/ID}" editable="{= !${localModel>/isEdit} }" placeholder="Enter ID..."/>
+                
+                <Label text="Name" required="true" />
+                <Input value="{localModel>/NewProduct/Name}" placeholder="Enter Name..."/>
+                
+                <Label text="Category" />
+                <Input value="{localModel>/NewProduct/Category}" />
+                
+                <Label text="Price" />
+                <Input value="{localModel>/NewProduct/Price}" type="Number" />
+            </f:content>
+        </f:SimpleForm>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press="onSaveProduct" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press="onCloseDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,62 @@
+<mvc:View
+    controllerName="com.myorg.project9.controller.Project9"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true">
+    
+    <f:DynamicPage id="dynamicPageId" headerExpanded="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Breadcrumbs>
+                        <Link text="Home" press="onNavHome" />
+                        <Link text="Projects" />
+                        <Link text="Project 9 - Inventory Manager" />
+                    </Breadcrumbs>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <IconTabBar id="idIconTabBar" select=".onTabSelect" class="sapUiResponsiveContentPadding">
+                <items>
+                    <IconTabFilter icon="sap-icon://inventory" text="Inventory" key="list">
+                        <Table id="idProductsTable" items="{/Products}" mode="SingleSelectLeft">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Product List" />
+                                    <ToolbarSpacer />
+                                    <Button icon="sap-icon://add" text="Create" type="Emphasized" press="onOpenAddDialog" />
+                                    <Button icon="sap-icon://edit" text="Update" press="onEdit" />
+                                    <Button icon="sap-icon://delete" text="Delete" type="Reject" press="onDelete" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column><Text text="Product ID" /></Column>
+                                <Column><Text text="Name" /></Column>
+                                <Column><Text text="Category" /></Column>
+                                <Column><Text text="Price" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{ID}" />
+                                        <Text text="{Name}" />
+                                        <Text text="{Category}" />
+                                        <Text text="{Price}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+
+                    <IconTabFilter icon="sap-icon://hint" text="Details" key="info">
+                        <Text text="Select a product from the inventory list to see detailed logs." />
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
